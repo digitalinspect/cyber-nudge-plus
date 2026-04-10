@@ -423,15 +423,10 @@ func (n *Notifier) notifyWindows(notification Notification) error {
 		$path = (Get-Process -id $pid).Path
 		$balloon.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon($path)
 		$balloon.BalloonTipIcon = [System.Windows.Forms.ToolTipIcon]::Info
-		$balloon.BalloonTipText = "%s"
+		$balloon.BalloonTipText = "%s" + [Environment]::NewLine + [Environment]::NewLine + "Click for details: " + $url
 		$balloon.BalloonTipTitle = "%s"
 		$balloon.Visible = $true
 		$balloon.ShowBalloonTip(10000)
-		
-		# If user clicks, we can't easily catch it here without blocking
-		# But we can provide instructions in the message or just open the URL anyway
-		# if it's a high priority notification.
-		# For now, let's keep it simple and just show the message.
 	`, targetURL, notification.Message, notification.Title)
 
 	// If it's critical, maybe we just open the URL anyway?
