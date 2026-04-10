@@ -1,0 +1,8 @@
+front/node_modules
+front/dist
+cyber_risk.db
+data
+.git
+.gitignore
+README.md
+*.md
